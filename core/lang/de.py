@@ -60,6 +60,8 @@ T = {
     'Change the language under Settings → Language. Available: English, Deutsch, Español, Русский, Français, 中文.': 'Die Sprache änderst du unter Einstellungen → Sprache. Verfügbar: English, Deutsch, Español, Русский, Français, 中文.',
     'Check': 'Prüfen',
     'Check for updates': 'Nach Updates suchen',
+    'Update refused: download address is not HTTPS.': 'Update abgelehnt: Download-Adresse ist nicht HTTPS.',
+    'Update refused: missing or invalid checksum.': 'Update abgelehnt: Prüfsumme fehlt oder ist ungültig.',
     'Checksum mismatch – update cancelled.': 'Prüfsumme stimmt nicht – Update abgebrochen.',
     'Cloud account (Supabase, encrypted)': 'Cloud-Konto (Supabase, verschlüsselt)',
     'Commands': 'Befehle',

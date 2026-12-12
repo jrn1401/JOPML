@@ -1,7 +1,7 @@
 # Jaron's OP Makro Launcher (JOPML) – v1.1
 
 Modularer Launcher (Python, CustomTkinter, pynput) mit Auto-Clicker, Makro-Editor, Extensions und Spiele-Makros.
-Download der fertigen Windows-EXE: <https://github.com/delft-ante/JOPML/releases/latest/download/JaronsOPMakro.exe>
+Download der fertigen Windows-EXE: <https://github.com/jrn1401/JOPML/releases/latest/download/JaronsOPMakro.exe>
 
 ## Entwickeln
 ```

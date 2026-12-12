@@ -23,11 +23,11 @@ jobs:
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: "3.13" }
       - run: python -m pip install pillow cryptography lupa numpy
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: "22" }
       - name: Python-Tests (mit Attrappen, ohne Fenster)
         run: python tests/test_all.py
@@ -53,8 +53,8 @@ jobs:
     outputs:
       version: ${{ steps.ver.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: "3.13" }
 
       - name: Version aus dem Code lesen
@@ -99,7 +99,7 @@ jobs:
           if [ -f RELEASE_NOTES.txt ]; then NOTES="$(cat RELEASE_NOTES.txt)"; fi
           python tools/make_exe_release.py "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download" --notes "$NOTES"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: JaronsOPMakro-windows
           path: |
@@ -113,8 +113,8 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: "3.13" }
       - run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
       - run: python -m pip install -r requirements.txt pyinstaller
@@ -122,7 +122,7 @@ jobs:
       - run: >
           pyinstaller --noconfirm --clean --onefile --name JaronsOPMakro-linux
           --collect-all customtkinter --collect-all lupa --collect-submodules pynput $(python tools/pyi_args.py) main.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: JaronsOPMakro-linux, path: dist/JaronsOPMakro-linux }
 
   release:
@@ -130,7 +130,7 @@ jobs:
     needs: [build-windows]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { fetch-depth: 2 }
       - name: Gibt es für diese Version schon ein Release?
         id: changed
@@ -145,7 +145,7 @@ jobs:
             echo "yes=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.changed.outputs.yes == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with: { name: JaronsOPMakro-windows, path: dist }
       - name: GitHub-Release anlegen
         if: steps.changed.outputs.yes == 'true'
@@ -163,7 +163,9 @@ jobs:
           ARENA=$(ls arena_release/jopml-arena-*.zip 2>/dev/null | sort -V | tail -n 1)
           [ -n "$ARENA" ] && EXTRA+=("$ARENA")
           [ -f "release_notes/UPDATE_${VER}.md" ] && EXTRA+=("release_notes/UPDATE_${VER}.md")
-          gh release create "$TAG" dist/JaronsOPMakro.exe dist/JaronsOPMakro-Setup.exe dist/version.json "${EXTRA[@]}" \
+          # Prüfsummen veröffentlichen, damit jeder den Download selbst prüfen kann (sha256sum -c SHA256SUMS.txt)
+          (cd dist && sha256sum JaronsOPMakro.exe JaronsOPMakro-Setup.exe > SHA256SUMS.txt)
+          gh release create "$TAG" dist/JaronsOPMakro.exe dist/JaronsOPMakro-Setup.exe dist/version.json dist/SHA256SUMS.txt "${EXTRA[@]}" \
             --target "${GITHUB_SHA}" --title "Version ${VER}" --notes-file RELEASE_NOTES.txt
       - name: Spiegel im Supabase-Bucket "releases" (nur wenn Secrets gesetzt sind)
         if: steps.changed.outputs.yes == 'true'

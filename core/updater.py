@@ -96,7 +96,12 @@ def check() -> UpdateInfo | None:
 
 
 def download(info: UpdateInfo, progress=None, max_kbps: float = 0) -> Path:
-    """Lädt das Paket herunter (optional gedrosselt auf max_kbps KB/s) und prüft die SHA-256-Summe."""
+    """Lädt das Paket herunter (optional gedrosselt auf max_kbps KB/s) und prüft die SHA-256-Summe.
+    Ohne gültige Prüfsumme oder ohne HTTPS wird nichts geladen (Schutz vor manipulierten Updates)."""
+    if not str(info.url).lower().startswith("https://"):
+        raise RuntimeError(tr("Update refused: download address is not HTTPS."))
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", str(info.sha256 or "")):
+        raise RuntimeError(tr("Update refused: missing or invalid checksum."))
     tmp = Path(tempfile.mkdtemp(prefix="launcher_update_"))
     target = tmp / (info.url.rsplit("/", 1)[-1] or "update.bin")
     sha = hashlib.sha256()
@@ -116,7 +121,7 @@ def download(info: UpdateInfo, progress=None, max_kbps: float = 0) -> Path:
                     time.sleep(ahead)
             if progress and total:
                 progress(done / total)
-    if info.sha256 and sha.hexdigest().lower() != info.sha256.lower():
+    if sha.hexdigest().lower() != info.sha256.lower():
         target.unlink(missing_ok=True)
         raise RuntimeError(tr("Checksum mismatch – update cancelled."))
     return target
