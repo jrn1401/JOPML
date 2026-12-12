@@ -56,6 +56,8 @@ T = {
     'Change the background of the icon. The letters JOPML always stay visible.': 'Cambia el fondo del icono. Las letras JOPML siempre permanecen visibles.',
     'Check': 'Comprobar',
     'Check for updates': 'Buscar actualizaciones',
+    'Update refused: download address is not HTTPS.': 'Actualización rechazada: la dirección de descarga no es HTTPS.',
+    'Update refused: missing or invalid checksum.': 'Actualización rechazada: falta la suma de verificación o no es válida.',
     'Checksum mismatch – update cancelled.': 'La suma de verificación no coincide: actualización cancelada.',
     'Cloud account (Supabase, encrypted)': 'Cuenta en la nube (Supabase, cifrada)',
     'Commands': 'Comandos',

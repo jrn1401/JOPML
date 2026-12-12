@@ -56,6 +56,8 @@ T = {
     'Change the background of the icon. The letters JOPML always stay visible.': '更改图标背景。JOPML 字样始终可见。',
     'Check': '检查',
     'Check for updates': '检查更新',
+    'Update refused: download address is not HTTPS.': '已拒绝更新：下载地址不是 HTTPS。',
+    'Update refused: missing or invalid checksum.': '已拒绝更新：校验和缺失或无效。',
     'Checksum mismatch – update cancelled.': '校验和不匹配——更新已取消。',
     'Cloud account (Supabase, encrypted)': '云端账户（Supabase，已加密）',
     'Commands': '命令',

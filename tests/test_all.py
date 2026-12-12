@@ -393,6 +393,15 @@ def test_publisher_and_updater():
         m3 = dict(m2); m3["packages"] = {"windows": {"url": "w", "sha256": "", "version": cur}}
         updater._open = lambda url, timeout=10: Resp(_json.dumps(m3).encode())
         check(updater.check() is None, "gleiche Paketversion = kein Update")
+        # Ohne gültige Prüfsumme oder ohne HTTPS wird kein Update geladen
+        for bad in (updater.UpdateInfo("9.9.9", "", "https://x/a.exe", ""),
+                    updater.UpdateInfo("9.9.9", "", "https://x/a.exe", "abc"),
+                    updater.UpdateInfo("9.9.9", "", "http://x/a.exe", "0" * 64)):
+            try:
+                updater.download(bad)
+                check(False, f"Update ohne Prüfung angenommen: {bad}")
+            except RuntimeError:
+                pass
     finally:
         updater._open, updater.platform_key = orig_open, orig_key
 
